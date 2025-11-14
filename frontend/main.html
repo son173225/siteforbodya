@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SexWife</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2a9d8f;
+            --secondary-color: #264653;
+            --accent-color: #e9c46a;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 150px 0;
+        }
+        
+        .section-title {
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .service-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .doctor-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #23867a;
+            border-color: #23867a;
+        }
+        
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .testimonial-card {
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .price-card {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .price-card.featured {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .price-card.featured .card-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .appointment-form {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-tooth me-2"></i>DentalCare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О клинике</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#doctors">Врачи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#prices">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Отзывы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacts">Контакты</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Войти</button>
+                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#registerModal">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Здоровая улыбка — залог уверенности</h1>
+                    <p class="lead mb-4">Современная стоматология с индивидуальным подходом к каждому пациенту. Мы заботимся о вашем комфорте и здоровье.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#appointmentModal">Записаться на прием</button>
+                        <a href="#services" class="btn btn-outline-light btn-lg">Наши услуги</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title">О нашей клинике</h2>
+                    <p class="mb-4">DentalCare — это современная стоматологическая клиника, предлагающая полный спектр услуг по лечению, протезированию и эстетической стоматологии.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Современное оборудование и материалы</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Опытные врачи с многолетним стажем</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Индивидуальный подход к каждому пациенту</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Гарантия на все виды лечения</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Комфортные условия и безболезненное лечение</li>
+                    </ul>
+                    <button class="btn btn-primary-custom mt-3" data-bs-toggle="modal" data-bs-target="#registerModal">Зарегистрироваться как пациент</button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <div class="card border-0 text-center p-3 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="text-primary">15+</h3>
+                                    <p class="mb-0">Лет опыта</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card border-0 text-center p-3 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="text-primary">5000+</h3>
+                                    <p class="mb-0">Довольных пациентов</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card border-0 text-center p-3 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="text-primary">12</h3>
+                                    <p class="mb-0">Квалифицированных врачей</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card border-0 text-center p-3 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="text-primary">24/7</h3>
+                                    <p class="mb-0">Поддержка пациентов</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">Наши услуги</h2>
+            <p class="text-center mb-5">Мы предлагаем полный спектр стоматологических услуг для всей семьи</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-tooth"></i>
+                            </div>
+                            <h4 class="card-title">Терапевтическая стоматология</h4>
+                            <p class="card-text">Лечение кариеса, пульпита, периодонтита и других заболеваний зубов.</p>
+                            <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-prescription2"></i>
+                            </div>
+                            <h4 class="card-title">Ортопедическая стоматология</h4>
+                            <p class="card-text">Протезирование зубов: коронки, мосты, виниры, съемные протезы.</p>
+                            <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-bandaid"></i>
+                            </div>
+                            <h4 class="card-title">Хирургическая стоматология</h4>
+                            <p class="card-text">Удаление зубов, имплантация, костная пластика, лечение воспалений.</p>
+                            <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-star"></i>
+                            </div>
+                            <h4 class="card-title">Эстетическая стоматология</h4>
+                            <p class="card-text">Отбеливание, виниры, художественная реставрация, исправление прикуса.</p>
+                            <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4 class="card-title">Гигиена и профилактика</h4>
+                            <p class="card-text">Профессиональная чистка, фторирование, герметизация фиссур.</p>
+                            <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </div>
+                            <h4 class="card-title">Имплантация</h4>
+                            <p class="card-text">Установка зубных имплантов, одномоментная и двухэтапная имплантация.</p>
+                            <a href="#" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">Зарегистрироваться для получения услуг</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Наши врачи</h2>
+            <p class="text-center mb-5">Квалифицированные специалисты с многолетним опытом работы</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card doctor-card text-center">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Доктор Иванов">
+                        <div class="card-body">
+                            <h5 class="card-title">Дмитрий Иванов</h5>
+                            <p class="card-text text-muted">Стоматолог-терапевт</p>
+                            <p class="card-text">Стаж работы: 12 лет</p>
+                            <button class="btn btn-outline-primary btn-sm">Записаться</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card doctor-card text-center">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Доктор Петрова">
+                        <div class="card-body">
+                            <h5 class="card-title">Елена Петрова</h5>
+                            <p class="card-text text-muted">Стоматолог-ортопед</p>
+                            <p class="card-text">Стаж работы: 15 лет</p>
+                            <button class="btn btn-outline-primary btn-sm">Записаться</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card doctor-card text-center">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Доктор Сидорова">
+                        <div class="card-body">
+                            <h5 class="card-title">Ольга Сидорова</h5>
+                            <p class="card-text text-muted">Стоматолог-хирург</p>
+                            <p class="card-text">Стаж работы: 10 лет</p>
+                            <button class="btn btn-outline-primary btn-sm">Записаться</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card doctor-card text-center">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Доктор Кузнецов">
+                        <div class="card-body">
+                            <h5 class="card-title">Алексей Кузнецов</h5>
+                            <p class="card-text text-muted">Ортодонт</p>
+                            <p class="card-text">Стаж работы: 8 лет</p>
+                            <button class="btn btn-outline-primary btn-sm">Записаться</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#registerModal">Зарегистрироваться и выбрать врача</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="prices" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">Наши цены</h2>
+            <p class="text-center mb-5">Прозрачное ценообразование без скрытых платежей</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header text-center py-4">
+                            <h4 class="mb-0">Консультация</h4>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="card-title">1 500 ₽</h3>
+                            <ul class="list-unstyled my-4">
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Осмотр полости рта</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Консультация врача</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Составление плана лечения</li>
+                                <li class="mb-2"><i class="bi bi-x text-secondary me-2"></i>Диагностические снимки</li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card price-card h-100 featured">
+                        <div class="card-header text-center py-4">
+                            <h4 class="mb-0">Комплексная гигиена</h4>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="card-title">5 900 ₽</h3>
+                            <ul class="list-unstyled my-4">
+                                <li class="mb-2"><i class="bi bi-check text-white me-2"></i>Ультразвуковая чистка</li>
+                                <li class="mb-2"><i class="bi bi-check text-white me-2"></i>Air Flow</li>
+                                <li class="mb-2"><i class="bi bi-check text-white me-2"></i>Полировка</li>
+                                <li class="mb-2"><i class="bi bi-check text-white me-2"></i>Фторирование</li>
+                            </ul>
+                            <button class="btn btn-light w-100">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header text-center py-4">
+                            <h4 class="mb-0">Лечение кариеса</h4>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="card-title">от 4 500 ₽</h3>
+                            <ul class="list-unstyled my-4">
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Анестезия</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Препарирование</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Пломбирование</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i>Шлифовка и полировка</li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#registerModal">Зарегистрироваться для получения скидки</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Отзывы пациентов</h2>
+            <p class="text-center mb-5">Что говорят о нас наши пациенты</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card testimonial-card h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                </div>
+                            </div>
+                            <p class="card-text mb-3">"Очень доволен лечением в клинике DentalCare. Врач Дмитрий Иванов профессионально подошел к лечению, все объяснил и сделал безболезненно. Рекомендую!"</p>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-0">Андрей Смирнов</h6>
+                                    <small class="text-muted">Лечение кариеса</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card testimonial-card h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                </div>
+                            </div>
+                            <p class="card-text mb-3">"Делала отбеливание зубов в этой клинике. Результат превзошел все ожидания! Персонал очень вежливый, клиника современная и чистая. Обязательно вернусь для регулярных осмотров."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-0">Мария Козлова</h6>
+                                    <small class="text-muted">Эстетическая стоматология</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card testimonial-card h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <i class="bi bi-star-half text-warning"></i>
+                                </div>
+                            </div>
+                            <p class="card-text mb-3">"Установил импланты в клинике DentalCare. Процедура прошла успешно, восстановление было быстрым. Особенно хочу отметить внимательное отношение врача на всех этапах лечения."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-0">Сергей Новиков</h6>
+                                    <small class="text-muted">Имплантация</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>     
+            <div class="text-center mt-5">
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#registerModal">Зарегистрироваться и оставить отзыв</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="section-title">Контакты</h2>
+                    <p class="mb-4">Свяжитесь с нами для записи на прием или получения консультации</p>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-geo-alt-fill text-primary me-2"></i>Адрес</h5>
+                        <p>г. Москва, ул. Стоматологическая, д. 15</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-telephone-fill text-primary me-2"></i>Телефон</h5>
+                        <p>+7 (495) 123-45-67</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-envelope-fill text-primary me-2"></i>Email</h5>
+                        <p>info@dentalcare.ru</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-clock-fill text-primary me-2"></i>Режим работы</h5>
+                        <p>Пн-Пт: 9:00 - 21:00<br>Сб-Вс: 10:00 - 18:00</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="appointment-form">
+                        <h3 class="mb-4">Записаться на прием</h3>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Имя</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Телефон</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Желаемая дата</label>
+                                    <input type="date" class="form-control" id="date">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="service" class="form-label">Услуга</label>
+                                    <select class="form-select" id="service">
+                                        <option selected>Выберите услугу</option>
+                                        <option>Консультация</option>
+                                        <option>Лечение кариеса</option>
+                                        <option>Профессиональная гигиена</option>
+                                        <option>Отбеливание</option>
+                                        <option>Протезирование</option>
+                                        <option>Имплантация</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Сообщение</label>
+                                    <textarea class="form-control" id="message" rows="3"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100">Отправить заявку</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5><i class="bi bi-tooth me-2"></i>DentalCare</h5>
+                    <p>Современная стоматологическая клиника, где ваше здоровье и комфорт являются нашим приоритетом.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#about" class="text-white text-decoration-none">О клинике</a></li>
+                        <li><a href="#services" class="text-white text-decoration-none">Услуги</a></li>
+                        <li><a href="#doctors" class="text-white text-decoration-none">Врачи</a></li>
+                        <li><a href="#prices" class="text-white text-decoration-none">Цены</a></li>
+                        <li><a href="#contacts" class="text-white text-decoration-none">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Подпишитесь на новости</h5>
+                    <p>Будьте в курсе акций и новостей клиники</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Ваш email">
+                        <button class="btn btn-primary-custom" type="button">Подписаться</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 SexWife. Все права защищены.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Политика конфиденциальности</a>
+                    <a href="#" class="text-white text-decoration-none">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Регистрация</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="regName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="regPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Пароль</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirmPassword" class="form-label">Подтвердите пароль</label>
+                            <input type="password" class="form-control" id="regConfirmPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="regAgree">
+                            <label class="form-check-label" for="regAgree">Я согласен с условиями использования и политикой конфиденциальности</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">Зарегистрироваться</button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p class="mb-0">Уже есть аккаунт? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Войти</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Вход в аккаунт</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Пароль</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="loginRemember">
+                            <label class="form-check-label" for="loginRemember">Запомнить меня</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">Войти</button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p class="mb-0">Нет аккаунта? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Зарегистрироваться</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Запись на прием</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Для записи на прием необходимо войти в систему или зарегистрироваться.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Зарегистрироваться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
